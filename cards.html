@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Deck of Cards API Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    .card-container {
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 250px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    img {
+      width: 150px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #007BFF;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Draw a Card</h2>
+<div class="card-container">
+  <img id="cardImage" src="" alt="Card">
+  <h3 id="cardValue">Value</h3>
+  <p id="cardSuit">Suit</p>
+  <button id="drawCard">Draw Card</button>
+</div>
+
+<script>
+  async function drawCard() {
+    // Draw 1 card from a new deck
+    const res = await fetch('https://deckofcardsapi.com/api/deck/new/draw/?count=1');
+    const data = await res.json();
+    const card = data.cards[0];
+
+    // Update the UI
+    document.getElementById('cardImage').src = card.image;
+    document.getElementById('cardValue').textContent = card.value;
+    document.getElementById('cardSuit').textContent = card.suit;
+  }
+
+  document.getElementById('drawCard').addEventListener('click', drawCard);
+
+  // Draw a card on page load
+  drawCard();
+</script>
+
+</body>
+</html>
